@@ -1,403 +1,230 @@
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
-}
 
-:root{
-  --bg:#080811;
-  --card:#141421;
-  --purple:#a855f7;
-  --light:#d8b4fe;
-  --text:#fff;
-  --muted:#aaaabc;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080811">
+<title>X Monu 10 | Developer Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
 
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-ser
+<body>
+<script src="script.js"></script>
+<header>
+  <div class="logo">X MONU 10.</div>
 
-.reveal{
-  opacity:0;
-  transform:translateY(30px);
-  transition:.8s;
-}
+  <button class="menu" onclick="toggleMenu()">☰</button>
 
-.reveal.show{
-  opacity:1;
-  transform:translateY(0);
-}
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-@media(max-width:800px){
+<!-- HOME -->
 
-  .hero{
-    flex-direction:column-reverse;
-    text-align:center;
-    padding:60px 7%;
-  }
+<section class="hero" id="home">
 
-  .profile-box{
-    width:190px;
-    height:190px;
-  }
+  <div class="hero-text">
 
-  .grid{
-    grid-template-columns:1fr;
-  }
+    <div class="tag">WELCOME TO MY PORTFOLIO</div>
 
-  .menu{
-    display:block;
-  }
+    <h1>I'm <span>Monu</span></h1>
 
-  nav{
-    display:none;
-    position:absolute;
-    top:65px;
-    left:0;
-    width:100%;
-    background:#10101b;
-    padding:20px;
-    flex-direction:column;
-    gap:18px;
-  }
+    <div class="typing">
+      <span id="typing"></span>
+    </div>
 
-  nav.active{
-    display:flex;
-  }
+    <p>
+      Hello! I am Monu, a B.Tech CSE
+      (Data Science) student passionate
+      about coding, web development and
+      exploring new technologies.
+      I love turning ideas into reality
+      through code.
+    </p>
 
-  section{
-    padding:65px 7%;
-  }
-}
-.card{
-  background:var(--card);
-  border:1px solid #302a42;
-  border-radius:12px;
-  overflow:hidden;
-  transition:.35s;
-}
+    <a href="#projects" class="btn">Projects</a>
+    <a href="#contact" class="btn">Contact Me</a>
 
-.card:hover{
-  transform:translateY(-8px);
-  border-color:var(--purple);
-  box-shadow:0 10px 30px #a855f722;
-}
+  </div>
 
-.card-content{
-  padding:23px;
-}
+  <div class="profile-glow" class="profile-box">
+    <img src="profile.jpg" alt="Monu Profile Photo">
+  </div>
 
-.card h3{
-  color:var(--light);
-  margin-bottom:12px;
-}
+</section>
 
-.card p{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.7;
-}
+<!-- ABOUT -->
 
-.skill{
-  background:var(--card);
-  border:1px solid #302a42;
-  padding:20px;
-  text-align:center;
-  border-radius:9px;
-  transition:.3s;
-}
+<section class="about reveal" id="about">
 
-.skill:hover{
-  border-color:var(--purple);
-  color:var(--light);
-  transform:translateY(-5px);
-}
+  <h2 class="title">About <span>Me</span></h2>
 
-.project-img{
-  width:100%;
-  height:170px;
-  object-fit:cover;
-  display:block;
-}
+  <p>
+    My name is Monu, also known as X Monu 10.
+    I am currently pursuing B.Tech in
+    Computer Science and Engineering
+    (Data Science).
 
-.project-link{
-  display:inline-block;
-  color:var(--light);
-  margin-top:15px;
-  text-decoration:none;
-}
+    I am interested in programming,
+    software development and technology.
+    My goal is to become a successful
+    developer and build useful digital
+    products.
+  </p>
 
-.project-link:hover{
-  color:white;
-}
+</section>
 
-.contact{
-  text-align:center;
-}
+<!-- EDUCATION -->
 
-.contact p{
-  color:var(--muted);
-  margin:15px;
-}
+<section id="education" class="reveal">
 
-.social{
-  margin-top:20px;
-}
+  <h2 class="title">My <span>Education</span></h2>
 
-.social a{
-  display:inline-block;
-  margin:7px;
-  color:var(--light);
-  text-decoration:none;
-  border:1px solid #423052;
-  padding:10px 17px;
-  border-radius:7px;
-}
+  <div class="grid">
 
-footer{
-  padding:25px;
-  text-align:center;
-  color:#888;
-  border-top:1px solid #29243b;
-  font-size:14px;
-}
-.hero h1 span{
-  color:var(--purple);
-}
+    <div class="card">
+      <div class="card-content">
+        <h3>B.Tech CSE (DS)</h3>
+        <p>College: Ganga institute of technology & manegment</p>
+        <p>Status: Currently Studying</p>
+      </div>
+    </div>
 
-.typing{
-  font-size:25px;
-  color:var(--light);
-  min-height:38px;
-}
+    <div class="card">
+      <div class="card-content">
+        <h3>Class 12th</h3>
+        <p>School: Gandak high school tarwara,siwan</p>
+        <p>Year: 2026</p>
+      </div>
+    </div>
 
-.hero p{
-  color:var(--muted);
-  line-height:1.8;
-  margin:22px 0;
-}
+    <div class="card">
+      <div class="card-content">
+        <h3>Class 10th</h3>
+        <p>School: Gandak high school tarwara , siwan</p>
+        <p>Year: 2024</p>
+      </div>
+    </div>
 
-.btn{
-  display:inline-block;
-  padding:13px 22px;
-  background:var(--purple);
-  border:1px solid var(--purple);
-  color:white;
-  text-decoration:none;
-  border-radius:8px;
-  margin:5px 5px 5px 0;
-  transition:.3s;
-}
-if;
-  overflow-x:hidden;
-}
+  </div>
 
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  padding:18px 8%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#080811ee;
-  border-bottom:1px solid #29243b;
-  backdrop-filter:blur(15px);
-}
+</section>
 
-.logo{
-  font-size:24px;
-  font-weight:bold;
-  color:var(--purple);
-}
+<!-- SKILLS -->
 
-nav{
-  display:flex;
-  gap:22px;
-}
+<section class="skills reveal" id="skills">
 
-nav a{
-  color:white;
-  text-decoration:none;
-  font-size:14px;
-  transition:.3s;
-}
+  <h2 class="title">My <span>Skills</span></h2>
 
-nav a:hover{
-  color:var(--purple);
-}
+  <div class="grid">
 
-.menu{
-  display:none;
-  background:none;
-  color:white;
-  border:0;
-  font-size:27px;
-}
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">C++ Programming</div>
+    <div class="skill">..</div>
+    <div class="skill">Responsive Design</div>
 
-.hero{
-  min-height:90vh;
-  padding:75px 10%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:40px;
-  background:radial-gradient(
-    circle at 80% 40%,
-    #8626ba30,transparent 45%
-  );
-}
+  </div>
 
-.hero-text{
-  max-width:600px;
-}
+</section>
 
-.tag{
-  color:var(--light);
-  letter-spacing:3px;
-  font-size:13px;
-}
+<!-- PROJECTS -->
 
-.hero h1{
-  font-size:clamp(42px,8vw,75px);
-  margin:18px 0;
-}
+<section id="projects" class="reveal">
 
-.btn:hover{
-  background:transparent;
-  box-shadow:0 0 20px #a855f755;
-}
+  <h2 class="title">My <span>Projects</span></h2>
 
-.profile-box{
-  width:260px;
-  height:260px;
-  flex-shrink:0;
-  padding:7px;
-  border-radius:50%;
-  background:linear-gradient(
-    135deg,#a855f7,#5413a1,#e9d5ff
-  );
-  box-shadow:0 0 45px #a855f755;
-  animation:float 4s ease-in-out infinite;
-}
+  <div class="grid">
 
-.profile-box img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
-  border:5px solid var(--bg);
-}
+    <div class="card">
 
-@keyframes float{
-  50%{transform:translateY(-15px);}
-}
+      <img class="project-img"
+      src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+      alt="Website project">
 
-section{
-  padding:80px 10%;
-}
+      <div class="card-content">
+        <h3>Personal Portfolio</h3>
+        <p>
+          My personal portfolio website
+          built with HTML, CSS and JavaScript.
+        </p>
+        <a class="project-link" href="#">View Project →</a>
+      </div>
 
-.title{
-  font-size:35px;
-  text-align:center;
-  margin-bottom:40px;
-}
+    </div>
 
-.title span{
-  color:var(--purple);
-}
+    <div class="card">
 
-.about,.skills,.contact{
-  background:#10101b;
-}
+      <img class="project-img"
+      src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700"
+      alt="Coding project">
 
-.about p{
-  max-width:750px;
-  margin:auto;
-  text-align:center;
-  color:var(--muted);
-  line-height:2;
-}
+      <div class="card-content">
+        <h3>Calculator App</h3>
+        <p>
+          A simple calculator application
+          created using JavaScript.
+        </p>
+        <a class="project-link" href="#">View Project →</a>
+      </div>
 
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
+    </div>
 
-.profile-glow {
-    width: 320px;
-    height: 320px;
-    margin: 50px auto;
-    border-radius: 50%;
-    position: relative;
-    isolation: isolate;
-}
+    <div class="card">
 
-/* Moving RGB Border */
-.profile-glow::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(
-        #ff00ff,
-        #ffffff,
-        #00ffff,
-        #6200ff,
-        #ff00ff
-    );
+      <img class="project-img"
+      src="gameimage.jpg"
+      alt="Game project">
 
-    -webkit-mask: radial-gradient(
-        farthest-side,
-        transparent calc(100% - 9px),
-        #fff calc(100% - 8px)
-    );
+      <div class="card-content">
+        <h3>X MONU 1.1</h3>
+        <p>
+          This is a game project.
+        </p>
+        <a class="project-link" href="https://monusingh980.github.io/X_MONU_1.1/">view project</a>
+      </div>
 
-    mask: radial-gradient(
-        farthest-side,
-        transparent calc(100% - 9px),
-        #fff calc(100% - 8px)
-    );
+    </div>
 
-    animation: rotateLight 3s linear infinite;
-    z-index: 2;
-}
+  </div>
 
-/* Outside Neon Aura */
-.profile-glow::after {
-    content: "";
-    position: absolute;
-    inset: -0px;
-    border-radius: 50%;
-    background: conic-gradient(
-        #ff00ff,
-        #ffffff,
-        #00ffff,
-        #6200ff,
-        #ff00ff
-    );
-    filter: blur(25px);
-    opacity: 0.65;
-    animation: rotateLight 3s linear infinite;
-    z-index: -1;
-}
+</section>
 
-/* Profile Image */
-.profile-glow img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 6px solid #080711;
-    position: relative;
-    z-index: 1;
-}
+<!-- CONTACT -->
 
-@keyframes rotateLight {
-    to {
-        transform: rotate(360deg);
-    }
-}
+<section class="contact reveal" id="contact">
+
+  <h2 class="title">Contact <span>Me</span></h2>
+
+  <p>Email: monukumarsingh937@gmail.com</p>
+
+  <p>insta:<a href="https://www.instagram.com/your___monu_01?gwpx=MTN1c2RlemZ2OXFpaA==">your___monu_01</a></p>
+
+  <p>Location: India</p>
+
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=monukumarsingh937@gmail.com" class="btn">
+    Send Email
+  </a>
+
+
+
+</section>
+
+<footer>
+  <p>
+    © <span id="year"></span> X Monu 10.
+    All Rights Reserved.
+  </p>
+  <p>Designed with ♥ by Monu</p>
+</footer>
+</body>
+</html>
