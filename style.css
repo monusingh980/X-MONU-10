@@ -326,42 +326,77 @@ section{
   grid-template-columns:repeat(3,1fr);
   gap:20px;
 }
-#lightshow {
+.profile-glow {
     width: 320px;
     height: 320px;
-    margin: 40px auto;
-    padding: 8px;
+    margin: 50px auto;
     border-radius: 50%;
     position: relative;
-    background: conic-gradient(
-        from 0deg,
-        #a020f0,
-        #ffffff,
-        #ff00ff,
-        #6200ff,
-        #00ffff,
-        #a020f0
-    );
-    animation: rotateLight 3s linear infinite;
-    box-shadow: 0 0 15px #a020f0;
+    isolation: isolate;
 }
 
-#lightshow img {
+/* Moving RGB Border */
+.profile-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff00ff,
+        #ffffff,
+        #00ffff,
+        #6200ff,
+        #ff00ff
+    );
+
+    -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 9px),
+        #fff calc(100% - 8px)
+    );
+
+    mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 9px),
+        #fff calc(100% - 8px)
+    );
+
+    animation: rotateLight 3s linear infinite;
+    z-index: 2;
+}
+
+/* Outside Neon Aura */
+.profile-glow::after {
+    content: "";
+    position: absolute;
+    inset: -0px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff00ff,
+        #ffffff,
+        #00ffff,
+        #6200ff,
+        #ff00ff
+    );
+    filter: blur(25px);
+    opacity: 0.65;
+    animation: rotateLight 3s linear infinite;
+    z-index: -1;
+}
+
+/* Profile Image */
+.profile-glow img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
-    border: 5px solid #080711;
-    display: block;
+    border: 6px solid #080711;
+    position: relative;
+    z-index: 1;
 }
 
 @keyframes rotateLight {
-    from {
-        transform: rotate(0deg);
-        box-shadow: 0 0 15px #a020f0;
-    }
     to {
         transform: rotate(360deg);
-        box-shadow: 0 0 25px #ff00ff;
     }
 }
