@@ -326,7 +326,7 @@ section{
   grid-template-columns:repeat(3,1fr);
   gap:20px;
 }
-.profile-glow {
+#lightshow {
     width: 320px;
     height: 320px;
     margin: 40px auto;
